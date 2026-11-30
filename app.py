@@ -115,3 +115,9 @@ def reset():
 
 if __name__ == "__main__":
     app.run(port=5000)
+project_folder/
+├── app.py
+├── templates/
+│   └── index.html
+└── static/
+    └── app.js
