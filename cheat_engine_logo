@@ -1,0 +1,45 @@
+import logo 
+def print_logo():
+    logo = r"""
+  ____  __   __  __  __  _____  __  __ 
+
+ |  _ \ \ \ / / |  \/  || ____||  \/  |
+ | |_) | \ V /  | |\/| ||  _|  | |\/| |
+ |  __/   | |   | |  | || |___ | |  | |
+ |_|      |_|   |_|  |_||_____||_|  |_|
+       [ PYTHON MEMORY SCANNER ]
+    """
+    print(logo)
+
+
+# Usage inside main():
+print_logo()
+import tkinter as tk
+from PIL import Image, ImageTk
+
+
+def show_gui_with_logo(image_path="logo.png"):
+    root = tk.Tk()
+    root.title("PyMem Scanner")
+    root.geometry("400x300")
+
+    # Load and resize the logo image
+    img = Image.open(image_path)
+    img = img.resize((120, 120), Image.Resampling.LANCZOS)
+    logo_photo = ImageTk.PhotoImage(img)
+
+    # Display the logo in a Label widget
+    logo_label = tk.Label(root, image=logo_photo)
+    logo_label.image = logo_photo  # Keep a reference to prevent garbage collection
+    logo_label.pack(pady=15)
+
+    title_label = tk.Label(
+        root, text="Python Memory Scanner", font=("Arial", 14, "bold")
+    )
+    title_label.pack()
+
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    show_gui_with_logo("logo.png")
