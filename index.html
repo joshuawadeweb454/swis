@@ -1,0 +1,117 @@
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyMem Scanner</title>
+    <style>
+        body {
+            background-color: #191c24;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            margin: 0;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background-color: #242936;
+            padding: 25px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #3a4254;
+            border-radius: 5px;
+            background: #191c24;
+            color: #fff;
+            box-sizing: border-box;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.9; }
+        .btn-scan { background-color: #00d282; color: #191c24; }
+        .btn-write { background-color: #3b82f6; color: #ffffff; }
+        .results {
+            margin-top: 20px;
+            background: #191c24;
+            padding: 12px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #00d282;
+            min-height: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <!-- Custom SVG Logo -->
+        <svg width="50" height="50" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" stroke="#00d282" stroke-width="10" fill="none"/>
+            <rect x="70" y="70" width="60" height="60" stroke="#ffffff" stroke-width="8" fill="none"/>
+            <line x1="100" y1="10" x2="100" y2="50" stroke="#00d282" stroke-width="8"/>
+            <line x1="100" y1="150" x2="100" y2="190" stroke="#00d282" stroke-width="8"/>
+            <line x1="10" y1="100" x2="50" y2="100" stroke="#00d282" stroke-width="8"/>
+            <line x1="150" y1="100" x2="190" y2="100" stroke="#00d282" stroke-width="8"/>
+        </svg>
+        <h1>PyMem Scanner</h1>
+    </div>
+
+    <div class="card">
+        <div class="form-group">
+            <label for="process">Target Process Name</label>
+            <input type="text" id="process" placeholder="e.g., Tutorial-x86_64.exe">
+        </div>
+        <div class="form-group">
+            <label for="value">Integer Value (4-Byte)</label>
+            <input type="number" id="value" placeholder="Enter value to scan or write">
+        </div>
+        <div class="btn-group">
+            <button class="btn-scan" onclick="alert('Connect to a Python backend (like Flask) to execute scans.')">Scan Memory</button>
+            <button class="btn-write" onclick="alert('Connect to a Python backend (like Flask) to write values.')">Write Value</button>
+        </div>
+        <div class="results" id="output">Ready. Waiting for scan...</div>
+    </div>
+
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Successfully generated index.html")
